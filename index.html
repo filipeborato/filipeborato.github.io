@@ -1,254 +1,179 @@
-﻿<!doctype html>
-<html>
-   <head>
-      <link rel="icon" href="https://avatars.githubusercontent.com/u/69230350?v=4">
-      <title>Filipe Borato (Back End Dev)</title>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="assets/css/main.css">
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-      <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-      <script src="https://cdn.jsdelivr.net/gh/google/code-prettify@master/loader/run_prettify.js?autoload=true&amp;skin=sunburst&amp;lang=css" defer=""></script>
-      <!-- Version 1.0.1-->
-   </head>
-   <body>
-      <h2></h2>
-      <!-- heading 1 -->
-      <h1 class="bold topp left" > $ ./Filipe-Borato.sh</h1>
-      <h2></h2>
-      <!-- gray text --->
-      <l class="gray left" >Audio Engineer and Back End Developer.</l>
-      <br>
-      <br>
-      <!-- buttons -->
-      <a href="https://www.linkedin.com/in/filipe-borato-608782a7/" class="button leftmar ">Linkedin</a> <a href="https://github.com/filipeborato" class="button ">Github</a> <a href="https://www.youtube.com/channel/UCu4afOcZBYjo3cSrCk2aMrg" class="button ">Youtube</a> <a href="public/Filipe_Borato_CV.pdf" class="button ">CV</a> <a href="https://soundcloud.com/filipeborato" class="button ">Soundcloud 1</a> <a href="https://soundcloud.com/synthwavecyberpunk/" class="button ">Soundcloud 2</a>
-      <!-- horizontal rule-->
-      <hr class="hr">
-      <!-- paragraph -->
-      <br>      
-      
-      <h1 class="left topp">About Me</h1>
-      <!-- paragraph -->
-      <p>
-         Today I work as a Back End Developer creating web solutions with the most current tools and techniques on the market, mainly using the Go and Python language.
-         My two other passions are audio and music. I have some projects created in these areas and I intend to develop other works that interest me.
-      </p>
-      <h2 class="left">Convictions</h2>
-      <!-- blockquotes | make sure to add a "cite" link/' cite="#" ' or it won't work -->
-      
-      <blockquote cite="#" > It's much harder to build than to destroy..
-      </blockquote>      
-      <blockquote>Abstract work demands creativity.
-      </blockquote>
-      <blockquote>Do not take life too seriously. You will never get out of it alive.
-      </blockquote>
-      
-      <h3 class="left">Some Codes</h3>
-      
-      <pre class="prettyprint">
-      // C++ audio example
-      // filipeborato@github
-            
-      float CompreezorAudioProcessor::calcCompressorGain(float fDetectorValue, float fThreshold, float fRatio, float fKneeWidth, bool bLimit)
-      {
-         // slope variable
-         float CS = 1.0 - 1.0 / fRatio; // [ Eq. 13.1 ]
-                                 // limiting is infinite ratio thus CS->1.0
-                                 //if (bLimit)
-                                 //CS = 1;
-      
-                                 // soft-knee with detection value in range?
-         if (fKneeWidth > 0 && fDetectorValue > (fThreshold - fKneeWidth / 2.0) &&
-            fDetectorValue < fThreshold + fKneeWidth / 2.0)
-         {
-            // setup for Lagrange
-            double x[2];
-            double y[2];
-            x[0] = fThreshold - fKneeWidth / 2.0;
-            x[1] = fThreshold + fKneeWidth / 2.0;
-            x[1] = min(0, x[1]); // top limit is 0dBFS
-            y[0] = 0; // CS = 0 for 1:1 ratio
-            y[1] = CS; // current CS
-      
-                     // interpolate & overwrite CS
-            CS = lagrpol(&x[0], &y[0], 2, fDetectorValue);
-         }
-         // compute gain; threshold and detection values are in dB
-         float yG = CS * (fThreshold - fDetectorValue); // [ Eq. 13.1 ]
-                                             // clamp; this allows ratios of 1:1 to still operate
-         yG = min(0, yG);
-      
-         // convert back to linear
-         return pow(10.0, yG / 20.0);
-      }</pre>
-      <br>
-      
-      <pre class="prettyprint">
-      # Python code with syntax highlighting
-      # thelearn-tech@github
-      from os import path
-      def check_for_file():
-            print("Does file exist:", path.exists("data.csv"))
-      if __name__=="__main__":
-            check_for_file()
-      </pre>
-      
-      <h4 class="left" >List Example 1</h4>
-      
-      <ul>
-         <!-- Unordered list -->
-         <li>This is an unordered list, following a heading.</li>
-         <li>This is an unordered list, following a heading.</li>
-         <li>This is an unordered list, following a heading.</li>
-      </ul>
-      
-      <h5 class="left" >List Example 2</h5>
-      
-      <ol>
-         <!-- Unordered list -->
-         <li>This is an ordered list, following a heading.</li>
-         <li>This is an ordered list, following a heading.</li>
-         <li>This is an ordered list, following a heading.</li>
-      </ol>
-      
-      <h6 class="left">Table Example</h6>
-      
-      <table class="left">
-         <tr>
-            <th>Name</th>
-            <th class="left">Age</th>
-            <th class="left">Gender</th>
-         </tr>
-         <tr>
-            <td>Josh</td>
-            <td class="left">27</td>
-            <td class="left">Male</td>
-         </tr>
-         <tr>
-            <td>Tom</td>
-            <td class="left">25</td>
-            <td class="left">Male</td>
-         </tr>
-         <tr>
-            <td>Olivia</td>
-            <td class="left">Never Ask</td>
-            <td class="left">Female</td>
-         </tr>
-         <tr>
-            <td>This</td>
-            <td class="left">is a</td>
-            <td class="left">Table</td>
-         </tr>
-      </table>
-      <h4 class="left">Look there is a horizontal rule below this.
-      <!-- horizontal rule -->
-      <hr class="hr">
-      <br>
-      <h5 class="left">Unordered list:</h5>
-      <ul>
-         <!-- Unordered list -->
-         <li>Milk</li>
-         <li>Tea</li>
-         <li>Coffee</li>
-      </ul>
-      <br>
-      <h5 class="left">Ordered list:</h5>
-      <ol>
-         <!-- Unordered list -->
-         <li class="mediumsize">item I</li>
-         <li class="mediumsize">item II</li>
-         <li class="mediumsize">item III</li>
-      </ol>
-      <br>
-      <h5 class="left">Nested list:</h5>
-      <ul>
-         <!-- Unordered list -->
-         <li>Category 1</li>
-         <ul>
-            <li>Level 1</li>
-            <li>Level 2</li>
-         </ul>
-         <li>Category 2</li>
-         <ul>
-            <li>Level 1</li>
-            <li>Level 2</li>
-         </ul>
-         <li>Category 3</li>
-         <ul>
-            <li>Level 1</li>
-            <li>Level 2</li>
-         </ul>
-      </ul>
-      <br>
-      <!-- small images
-      <h5 class="left">Small image</h5>
-      <l class="gray left" >click on image to view source.</l>
-      
-      <h2></h2> -->
-      <!-- img 
-      <a href="https://github.com/logos"><img src="https://i.ibb.co/DM5nzg9/Octocat.png" alt="github png" class="smallimg"></a>  <a href="https://www.freepnglogos.com/pics/linux"><img src="https://i.ibb.co/JQKxhJw/the-linux-kernel.png" alt="linux compiling kernel png" class="smallimg"> </a>
-      <br>
-      <h2></h2>-->
-      <!-- large image -->
-      <h5 class="left">Mind Map Hacker</h5>
-      <h2></h2>
-      <img src="public/hacker-think.jpg" alt="friday info" class="largeimg left">
-      <h2></h2>
-      <!-- img --->
-      <h5 class="left">Description list:</h5>
-      <h2></h2>
-      
-      <!-- description list -->
-      
-      <dl class="left">
-         <dt>Creator</dt>
-         <dd>thelearn-tech</dd>
-         <dt>Hosted on</dt>
-         <dd>Github</dd>
-         <dt>Language</dt>
-         <dd>HTML CSS JS</dd>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borato Audio Plugins: free, open-source VST3</title>
+  <meta name="description" content="Free, open-source VST3 plugins by Filipe Borato: Neural Tape NT-1, Borato-224 reverb, Borato-EQ and more. For Windows, macOS and Linux.">
+  <meta name="theme-color" content="#121211">
+  <link rel="canonical" href="https://filipeborato.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://filipeborato.github.io/">
+  <meta property="og:site_name" content="Borato Company">
+  <meta property="og:title" content="Borato Audio Plugins">
+  <meta property="og:description" content="Free, open-source VST3 plugins built with C++20 and JUCE. No subscription, no DRM.">
+  <meta property="og:image" content="https://filipeborato.github.io/assets/nt1.png">
+  <meta property="og:image:width" content="1050">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="Borato Neural Tape NT-1 interface">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="wrap top">
+  <h1><b>BORATO</b> <span>AUDIO / PLUGINS</span></h1>
+  <!-- Shown by script.js: without JavaScript the page stays in English. -->
+  <div class="lang" role="group" aria-label="Language" data-i18n-label="lang" hidden>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português">PT</button>
+  </div>
+  <p class="intro" data-i18n="intro">Free, open-source VST3 plugins built with C++20 and JUCE. No subscription, no DRM, and the code is open.</p>
+  <nav class="links" aria-label="Profiles" data-i18n-label="profiles">
+    <a href="https://github.com/filipeborato" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.youtube.com/channel/UCu4afOcZBYjo3cSrCk2aMrg" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <!-- KVR: when the page is approved, set the URL and uncomment the line below.
+    <a href="https://www.kvraudio.com/developer/SLUG" target="_blank" rel="noopener noreferrer">KVR</a>
+    -->
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <article class="unit" data-repo="borato-neural-tape">
+    <div class="shot" data-name="Neural Tape NT-1">
+      <img src="assets/nt1.png" width="1050" height="600" alt="Neural Tape NT-1 interface: VU meters, tape reels and control knobs" data-i18n-alt="nt1Alt">
+    </div>
+    <div class="sheet">
+      <h2>Borato Neural Tape NT-1</h2>
+      <p data-i18n="nt1">Analog tape emulation using recurrent neural networks (GRU16 / GRU32) trained on real captures of the Akai 4000D (Maxell 7.5 IPS / Scotch 3.75 IPS) and on CHOWTape 2.11.4, with an HQ mode (2× oversampling) and optional CUDA GPU acceleration.</p>
+      <dl>
+        <div><dt data-i18n="version">Version</dt><dd><span data-version>v0.2.0</span> <time data-date>2026-12-25</time></dd></div>
+        <div><dt data-i18n="formats">Formats</dt><dd>VST3</dd></div>
+        <div><dt data-i18n="systems">Systems</dt><dd>Windows / macOS / Linux</dd></div>
+        <div><dt data-i18n="license">License</dt><dd>AGPL-3.0</dd></div>
       </dl>
-      <!-- long commands 
-      <div class="horizontalscroll left">
-         <l>For long commands or code scroll should be horizontal rather than vertical. Very longgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg text. </l>
-      </div>
-      <br>
-      <div class="horizontalscroll left">
-         <l>Enjoy the theme</l>
-      </div>
-      <br>-->
-      <!-- footer -->
-      <footer class="w3-center w3-black w3-padding-64 w3-opacity w3-hover-opacity-off">
-         <button onclick="topFunction()" class="w3-button w3-light-grey" title="Go to top"><i class="fa fa-arrow-up w3-margin-right w3-light-grey"></i>To Top</button>
-         <div class="w3-xlarge w3-section">
-            
-            <!-- small logo with redirecting link -->
-            <a href="https://twitter.com/filipe_borato/" <i class="fa fa-twitter w3-hover-opacity"></a>
-            <a href="https://instagram.com/filipeborato/" <i class="fa fa-instagram w3-hover-opacity"></a>
-            <a href="https://github.com/filipeborato/" <i class="fa fa-github w3-hover-opacity"></a>
-            
-         </div>
-         <!-- page link -->        
-         <h class="w3-center"><em>Requested from </em></h>
-         <h id="usrip">  </h>
-         
-      </footer>
-      
-      <script> // js for scroll to TOP
-      function topFunction() {
-      
-      document.body.scrollTop = 0; // For Safari
-      
-      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-      
-      }
-      
-      
-      </script>
-      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"> </script>
-      <script src="assets/js/ip.js"> </script>
-      
-   </div>
+      <p class="actions">
+        <a class="primary" data-download href="https://github.com/filipeborato/borato-neural-tape/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Neural Tape NT-1</span></a>
+        <a href="https://github.com/filipeborato/borato-neural-tape" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Neural Tape NT-1</span></a>
+        <a href="https://youtu.be/-tZYlMq86bg" target="_blank" rel="noopener noreferrer">Demo<span class="sr"> Neural Tape NT-1</span></a>
+      </p>
+    </div>
+  </article>
+
+  <article class="unit" data-repo="borato-224">
+    <div class="shot" data-name="Borato-224">
+      <img src="assets/borato-224.png" width="1732" height="1297" loading="lazy" alt="Borato-224 interface: red numeric display, program buttons and faders" data-i18n-alt="r224Alt">
+    </div>
+    <div class="sheet">
+      <h2>Borato-224</h2>
+      <p data-i18n="r224">Algorithmic reverb inspired by the classic sound and density of Lexicon processors.</p>
+      <dl>
+        <div><dt data-i18n="version">Version</dt><dd><span data-version>v0.0.6</span> <time data-date>2026-07-04</time></dd></div>
+        <div><dt data-i18n="formats">Formats</dt><dd>VST3 / AU (macOS) / CLAP</dd></div>
+        <div><dt data-i18n="systems">Systems</dt><dd>Windows / macOS / Linux</dd></div>
+        <div><dt data-i18n="license">License</dt><dd>MIT</dd></div>
+      </dl>
+      <p class="actions">
+        <a class="primary" data-download href="https://github.com/filipeborato/borato-224/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato-224</span></a>
+        <a href="https://github.com/filipeborato/borato-224" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato-224</span></a>
+        <a href="https://www.youtube.com/watch?v=805PQkXykAs" target="_blank" rel="noopener noreferrer">Demo<span class="sr"> Borato-224</span></a>
+      </p>
+    </div>
+  </article>
+
+  <article class="unit" data-repo="borato-eq">
+    <div class="shot" data-name="Borato-EQ">
+      <img src="assets/borato-eq.png" width="1527" height="774" loading="lazy" alt="Borato-EQ interface: five bands with frequency and gain knobs" data-i18n-alt="eqAlt">
+    </div>
+    <div class="sheet">
+      <h2>Borato-EQ</h2>
+      <p data-i18n="eq">Parallel equalizer based on Delta signal summing, with Tube and Iron harmonic coloration.</p>
+      <dl>
+        <div><dt data-i18n="version">Version</dt><dd><span data-version>v0.1.0</span> <time data-date>2026-06-15</time></dd></div>
+        <div><dt data-i18n="formats">Formats</dt><dd>VST3 / AU (macOS) / CLAP</dd></div>
+        <div><dt data-i18n="systems">Systems</dt><dd>Windows / macOS / Linux</dd></div>
+        <div><dt data-i18n="license">License</dt><dd data-i18n="free">Free to use</dd></div>
+      </dl>
+      <p class="actions">
+        <a class="primary" data-download href="https://github.com/filipeborato/borato-eq/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato-EQ</span></a>
+        <a href="https://github.com/filipeborato/borato-eq" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato-EQ</span></a>
+        <a href="https://www.youtube.com/watch?v=EHlZ5_IJjR4" target="_blank" rel="noopener noreferrer">Demo<span class="sr"> Borato-EQ</span></a>
+      </p>
+    </div>
+  </article>
+
+  <section aria-labelledby="all">
+    <h2 id="all" data-i18n="all">All plugins</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Plugin</th>
+          <th scope="col" data-i18n="version">Version</th>
+          <th scope="col" data-i18n="formats">Formats</th>
+          <th scope="col" data-i18n="systems">Systems</th>
+          <th scope="col" data-i18n="license">License</th>
+          <th scope="col">Links</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-repo="borato-neural-tape">
+          <th scope="row">Neural Tape NT-1 <small data-i18n="tNt1">Tape emulation</small></th>
+          <td><span data-version>v0.2.0</span></td><td>VST3</td><td>Win / macOS / Linux</td><td>AGPL-3.0</td>
+          <td><a data-download href="https://github.com/filipeborato/borato-neural-tape/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Neural Tape NT-1</span></a> <a href="https://github.com/filipeborato/borato-neural-tape" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Neural Tape NT-1</span></a></td>
+        </tr>
+        <tr data-repo="borato-224">
+          <th scope="row">Borato-224 <small data-i18n="t224">Reverb</small></th>
+          <td><span data-version>v0.0.6</span></td><td>VST3 / AU / CLAP</td><td>Win / macOS / Linux</td><td>MIT</td>
+          <td><a data-download href="https://github.com/filipeborato/borato-224/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato-224</span></a> <a href="https://github.com/filipeborato/borato-224" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato-224</span></a></td>
+        </tr>
+        <tr data-repo="borato-eq">
+          <th scope="row">Borato-EQ <small data-i18n="tEq">Parallel equalizer</small></th>
+          <td><span data-version>v0.1.0</span></td><td>VST3 / AU / CLAP</td><td>Win / macOS / Linux</td><td data-i18n="free">Free to use</td>
+          <td><a data-download href="https://github.com/filipeborato/borato-eq/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato-EQ</span></a> <a href="https://github.com/filipeborato/borato-eq" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato-EQ</span></a></td>
+        </tr>
+        <tr data-repo="borato-waves">
+          <th scope="row">Borato Waves <small data-i18n="tWaves">Wavetable synthesizer</small></th>
+          <td><span data-version>v0.1.0</span></td><td>VST3 / Standalone</td><td>Win / macOS / Linux</td><td data-i18n="free">Free to use</td>
+          <td><a data-download href="https://github.com/filipeborato/borato-waves/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato Waves</span></a> <a href="https://github.com/filipeborato/borato-waves" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato Waves</span></a></td>
+        </tr>
+        <tr data-repo="borato-LA-2A">
+          <th scope="row">Borato LA-2A <small data-i18n="tLa2a">Optical compressor</small></th>
+          <td><span data-version>v0.0.2</span></td><td>VST3</td><td>Win / macOS / Linux</td><td>MIT</td>
+          <td><a data-download href="https://github.com/filipeborato/borato-LA-2A/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato LA-2A</span></a> <a href="https://github.com/filipeborato/borato-LA-2A" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato LA-2A</span></a></td>
+        </tr>
+        <tr data-repo="borato-gravitas">
+          <th scope="row">Borato Gravitas <small data-i18n="tGravitas">Multiband parallel compressor</small></th>
+          <td><span data-version>v0.0.1</span></td><td>VST3 / AU</td><td>Win / macOS / Linux</td><td>MIT</td>
+          <td><a data-download href="https://github.com/filipeborato/borato-gravitas/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato Gravitas</span></a> <a href="https://github.com/filipeborato/borato-gravitas" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato Gravitas</span></a></td>
+        </tr>
+        <tr data-repo="borato-morphium">
+          <th scope="row">Borato Morphium <small data-i18n="tMorphium">Experimental synthesizer</small></th>
+          <td><span data-version>v0.4.0</span></td><td>VST3 / AU / CLAP / Standalone</td><td>Win / macOS / Linux</td><td data-i18n="free">Free to use</td>
+          <td><a data-download href="https://github.com/filipeborato/borato-morphium/releases/latest" target="_blank" rel="noopener noreferrer">Download<span class="sr"> Borato Morphium</span></a> <a href="https://github.com/filipeborato/borato-morphium" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> Borato Morphium</span></a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" data-i18n="install">There is no automatic installer: download the release file from GitHub and copy the .vst3 folder to your system's plugin folder. The one exception is Morphium, which also has a Windows installer. AU is macOS only.</p>
+  </section>
+
+  <section aria-labelledby="about">
+    <h2 id="about" data-i18n="about">About</h2>
+    <p data-i18n="aboutText">Filipe Borato is an independent plugin and audio DSP developer in Curitiba, Brazil. The projects are published for study, real studio use and open feedback through GitHub Issues.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© Filipe Borato / Borato Company</span>
+  <nav class="links" aria-label="Footer" data-i18n-label="footer">
+    <a href="https://github.com/filipeborato" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.youtube.com/channel/UCu4afOcZBYjo3cSrCk2aMrg" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="https://github.com/filipeborato/borato-neural-tape/issues" target="_blank" rel="noopener noreferrer">Issues / Feedback</a>
+  </nav>
+</footer>
+
 </body>
 </html>
