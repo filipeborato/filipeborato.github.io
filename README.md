@@ -13,6 +13,14 @@ assets/         prints das interfaces
 tests/          teste de navegador, só para desenvolvimento
 ```
 
+## Rodar localmente
+
+```sh
+uv run python -m http.server 8000
+```
+
+Abra http://localhost:8000. As releases ficam em cache por 1 hora; para consultar de novo, rode `localStorage.clear()` no console do navegador e recarregue.
+
 ## Prints
 
 Para trocar um print, substitua o arquivo mantendo o nome: `assets/nt1.png`, `assets/borato-224.png` ou `assets/borato-eq.png`. Qualquer proporção funciona; o espaço é de 7:4. O `nt1.png` também é a imagem mostrada ao compartilhar o link.
