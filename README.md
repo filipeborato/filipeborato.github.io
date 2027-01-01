@@ -29,6 +29,10 @@ Para trocar um print, substitua o arquivo mantendo o nome: `assets/nt1.png`, `as
 
 Versão, data e link de download vêm da última release de cada repositório, com cache de 1 hora no navegador. Os valores no HTML só aparecem se a API falhar.
 
+## Acessos
+
+Contados pelo GoatCounter: https://filipeborato.goatcounter.com. Acessos em `localhost` não entram na conta.
+
 ## Testes
 
 ```sh
